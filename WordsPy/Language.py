@@ -340,6 +340,10 @@ class Norwegian:
     def get_all_words(self):
         return extract_array(type(self).__name__)
 
+class Occitan:
+    def get_all_words(self):
+        return extract_array(type(self).__name__)
+
 
 class Odia:
     def get_all_words(self):
@@ -380,8 +384,11 @@ class Russian:
     def get_all_words(self):
         return extract_array(type(self).__name__)
 
-
 class Samoan:
+    def get_all_words(self):
+        return extract_array(type(self).__name__)
+
+class Sanskrit:
     def get_all_words(self):
         return extract_array(type(self).__name__)
 

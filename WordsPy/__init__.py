@@ -68,6 +68,7 @@ from .Language import Mongolian
 from .Language import Myanmar
 from .Language import Nepali
 from .Language import Norwegian
+from .Language import Occitan
 from .Language import Odia
 from .Language import Pashto
 from .Language import Persian
@@ -77,6 +78,7 @@ from .Language import Punjabi
 from .Language import Romanian
 from .Language import Russian
 from .Language import Samoan
+from .Language import Sanskrit
 from .Language import ScotsGaelic
 from .Language import Serbian
 from .Language import Sesotho

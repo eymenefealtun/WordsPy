@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 with open("README.md", "r", encoding="utf-8") as f:
     description = f.read()
 
-VERSION = '2.1.0'
+VERSION = '2.2.0'
 DESCRIPTION = 'Get words for any language.'
 LONG_DESCRIPTION =description
 

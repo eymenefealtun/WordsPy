@@ -7,13 +7,13 @@
 
   
 
-A Python library allows developers to retrieve millions of words for the requested language with just one line of code.
+A Python library that allows developers to retrieve millions of words for the requested language with just one line of code.
 
   
 
   
 
-![LexiExtract](https://raw.githubusercontent.com/eymenefealtun/WordsPy/master/RepoResources/WordsPyIcon.png)
+![WordsPy](https://raw.githubusercontent.com/eymenefealtun/WordsPy/main/RepoResources/WordsPyIcon.png)
 
   
 
@@ -46,9 +46,9 @@ import WordsPy as Wp
 
 english_language = Wp.English()
 
-english_words = english_language.get_all_words() # return all the available words in language
+english_words = english_language.get_all_words() # return all the available words in the language
 
-random_english_words = Wp.get_random_words(english_words, 5) # retun 5 random words from the list
+random_english_words = Wp.get_random_words(english_words, 5) # return 5 random words from the list
 
 ```
 
@@ -57,6 +57,10 @@ random_english_words = Wp.get_random_words(english_words, 5) # retun 5 random wo
 ## Available languages
 
 [All words in all languages](https://github.com/eymenefealtun/all-words-in-all-languages)
+
+Every language is a class with its English name, written without spaces: `Wp.Turkish()`, `Wp.HaitianCreole()`, `Wp.ScotsGaelic()`.
+
+The word lists keep the license of the source they come from. See [NOTICE.md](https://github.com/eymenefealtun/all-words-in-all-languages/blob/main/NOTICE.md) before using a list in a product.
 
   
   

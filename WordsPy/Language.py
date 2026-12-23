@@ -454,11 +454,11 @@ class Turkmen(WordList):
 
 
 class Ukrainian(WordList):
-    folder = "Ukranian"  # it is spelled this way in the data repository
-
-
-class Ukranian(WordList):
     pass
+
+
+class Ukranian(WordList):  # the old, misspelled name, for code that still has it
+    folder = "Ukrainian"
 
 
 class Urdu(WordList):

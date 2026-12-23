@@ -1,13 +1,16 @@
 """Finds words by their letters, which are compared and counted the way the readers of each language do it."""
 
 import re
+from functools import lru_cache
 from itertools import count
 from operator import index
 from unicodedata import category, combining, normalize
+from zlib import crc32
 
 from .Letters import ALSO_FINDS, OWN_LETTERS, SAME_LETTERS, STROKES
 
 CHUNK_SIZE = 1_000_000
+BOXES = 4096
 
 
 def is_accent(mark):
@@ -55,6 +58,18 @@ for letter in map(chr, range(0xC0, 0x2000)):
         ACCENTED.setdefault(base, []).append(letter)
 
 
+@lru_cache(maxsize=10_000)
+def without_accent(letter, own_letters):
+    base, marks = take_apart(letter)
+    if not all(map(is_accent, marks)):
+        return letter
+    for own in own_letters:
+        own_base, own_marks = take_apart(own)
+        if own_base == base and set(own_marks) <= set(marks):
+            return own
+    return base
+
+
 def fold(text, language):
     """Writes the text the way the search compares it: in lower case, with one code for each letter."""
     if language in ("Azerbaijani", "Turkish"):
@@ -83,7 +98,7 @@ class Query:
         self.language = language
         self.accents = accents  # "exact", "typed" when only the typed ones have to be there, or "ignored"
         self.has_accents = False
-        self.own = fold(f"{OWN_LETTERS['']} {OWN_LETTERS.get(language, '')}", language).split()
+        self.own = tuple(fold(f"{OWN_LETTERS['']} {OWN_LETTERS.get(language, '')}", language).split())
         self.also = {}
         if accents != "exact":
             self.also = {x: y for x, y in ALSO_FINDS[""].items() if x not in self.own and y not in self.own}
@@ -91,23 +106,13 @@ class Query:
         longest_first = sorted(self.also, key=len, reverse=True)
         self.tokens = re.compile("|".join([*longest_first, f".[{ACCENTS}]*"]), re.DOTALL)
 
-    def without_accent(self, letter):
-        base, marks = take_apart(letter)
-        if not all(map(is_accent, marks)):
-            return letter
-        for own in self.own:
-            own_base, own_marks = take_apart(own)
-            if own_base == base and set(own_marks) <= set(marks):
-                return own
-        return base
-
     def letter(self, typed):
-        plain = self.without_accent(typed)
+        plain = without_accent(typed, self.own)
         self.has_accents |= typed != plain
         if self.accents == "exact" or (self.accents == "typed" and typed != plain):
             return f"{re.escape(typed)}[{IGNORED}]*(?![{ACCENTS}])"
         if len(plain) == 1:
-            accented = [x for x in ACCENTED.get(take_apart(plain)[0], []) if self.without_accent(x) == plain]
+            accented = [x for x in ACCENTED.get(take_apart(plain)[0], []) if without_accent(x, self.own) == plain]
             other_letters = [f"(?!{x[1:]})" for x in self.own if x[0] == plain and x[1:]]
             plain = f"[{re.escape(plain)}{''.join(accented)}]{''.join(other_letters)}"
         return f"{plain}[{ACCENTS}{IGNORED}]*"
@@ -125,6 +130,55 @@ class Query:
             else:
                 result += self.letter(part)
         return result
+
+
+class WordIndex:
+    """Tells at once whether a list has a word.
+
+    A set of the words would take several times as much memory as the list. Here they are put into boxes, each a text
+    of its own, and the letters of a word without their accents say which box it is in.
+    """
+
+    def __init__(self, text, language):
+        self.language = language
+        self.query = Query(language, "ignored")
+        accented = (x for letters in ACCENTED.values() for x in letters if without_accent(x, self.query.own) != x)
+        self.accented = re.compile(f".[{ACCENTS}]+|[{''.join(accented)}]", re.DOTALL)
+
+        boxes = [[] for _ in range(BOXES)]
+        for chunk in chunks(text):
+            words = re.sub(f"[{IGNORED}]", "", fold(chunk, language))
+            new = [[] for _ in range(BOXES)]
+            for word, number in zip(words.split(","), self.numbers(self.plain(words))):
+                new[number].append(word)
+            for box, new_words in zip(boxes, new):
+                box.append(",".join(new_words))
+        self.boxes = [f",{','.join(box)}," for box in boxes]
+
+    def plain(self, words):
+        """Writes words that fit each other in the same way, once accents are ignored."""
+        for letter in sorted(set(self.accented.findall(words)), key=len, reverse=True):
+            words = words.replace(letter, without_accent(letter, self.query.own))
+        for typed, found in self.query.also.items():
+            words = words.replace(found.partition("(")[0], typed)
+        return words
+
+    @staticmethod
+    def numbers(words):
+        """Gives the number of the box for each word. It has to be the same in every process, which hash() is not."""
+        return (crc32(word) % BOXES for word in words.encode(errors="replace").split(b","))
+
+    def has(self, word, ignore_accents):
+        word = re.sub(f"[{IGNORED}]", "", fold(word, self.language))
+        if not word or "," in word:
+            return False
+        plain = self.plain(word)
+        box = self.boxes[next(self.numbers(plain))]
+        if f",{word}," in box:
+            return True
+        if not ignore_accents or f",{plain}," not in self.plain(box):
+            return False
+        return bool(re.search(f",{self.query.expression(word)}{WORD_END}", box))
 
 
 def find(text, language, simple, full):

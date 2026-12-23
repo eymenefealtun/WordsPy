@@ -111,9 +111,9 @@ ALSO_FINDS = {
         "œ": "oe",
         "ss": "ß",
         "ll": "l·l",
-        "և": "եւ",
-        "եւ": "և",
+        "և": "եւ",  # in this order, so that WordIndex.plain() writes all three the same way
         "եվ": "և",
+        "եւ": "և",
         **dict(zip("\u05db\u05de\u05e0\u05e4\u05e6", "\u05da\u05dd\u05df\u05e3\u05e5")),  # Hebrew final forms
         "ं": "ँ",
         "ਂ": "ੰ",

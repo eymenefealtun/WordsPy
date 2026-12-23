@@ -1,5 +1,5 @@
 from .Helpers import download_text, extract_array
-from .Search import search_words
+from .Search import WordIndex, search_words
 
 
 class WordList:
@@ -7,9 +7,15 @@ class WordList:
 
     folder = None  # its name in the data repository, where it is not the name of the class
     _text = None
+    _index = None
 
     def _get_folder(self):
         return self.folder or type(self).__name__
+
+    def _get_text(self):
+        if self._text is None:
+            self._text = download_text(self._get_folder())
+        return self._text
 
     def get_all_words(self):
         return extract_array(self._get_folder()) if self._text is None else self._text.split(",")
@@ -37,10 +43,8 @@ class WordList:
 
         The first search downloads the list and keeps it for the next ones.
         """
-        if self._text is None:
-            self._text = download_text(self._get_folder())
         return search_words(
-            self._text,
+            self._get_text(),
             type(self).__name__,
             starts_with,
             ends_with,
@@ -51,6 +55,18 @@ class WordList:
             max_length,
             ignore_accents,
         )
+
+    def has_word(self, word, *, ignore_accents=True):
+        """Tells whether the list has the word.
+
+        Letters are compared as in search(): capitals and accents make no difference. With ignore_accents=False
+        accents have to be the same.
+
+        The first call prepares the list, which takes a few seconds for the longest ones. After that it is immediate.
+        """
+        if self._index is None:
+            self._index = WordIndex(self._get_text(), type(self).__name__)
+        return self._index.has(word, ignore_accents)
 
 
 class Afrikaans(WordList):

@@ -86,6 +86,22 @@ The first search downloads the list, and the next ones on the same object use it
 
   
 
+## Check a word
+
+```python
+
+turkish_language.has_word("Kitap") # True
+
+turkish_language.has_word("kitapp") # False
+
+```
+
+Letters are compared as in the search. Accents make no difference, unless you use `ignore_accents=False`.
+
+The first check prepares the list, which takes a few seconds for the longest ones. After that you get the answer at once.
+
+  
+
 ## Available languages
 
 [All words in all languages](https://github.com/eymenefealtun/all-words-in-all-languages)

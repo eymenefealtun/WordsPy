@@ -2,13 +2,18 @@ import random
 
 
 def get_random_words(source, number_of_words):
-    result = []
+    size = len(source)
 
-    for i in range(number_of_words):
-        result.append(source[random.randint(0, len(source) - 1)])
+    if number_of_words <= size:
+        indexes = random.sample(range(size), max(number_of_words, 0))
+    elif size == 0:
+        raise ValueError("cannot pick a random word from an empty list")
+    else:
+        # More words than the list holds, so repeats cannot be avoided.
+        indexes = random.choices(range(size), k=number_of_words)
 
-    return result
+    return [source[i] for i in indexes]
 
 
 def get_random_word(source):
-    return source[random.randint(0, len(source) - 1)]
+    return get_random_words(source, 1)[0]

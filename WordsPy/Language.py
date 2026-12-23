@@ -1,3 +1,5 @@
+import re
+
 from .Helpers import download_text, extract_array
 from .Search import WordIndex, search_words
 
@@ -6,6 +8,7 @@ class WordList:
     """What every language can do."""
 
     folder = None  # its name in the data repository, where it is not the name of the class
+    codes = ()  # of ISO 639, the usual one first, then the others that mean the same language
     _text = None
     _index = None
 
@@ -70,407 +73,409 @@ class WordList:
 
 
 class Afrikaans(WordList):
-    pass
+    codes = ("af", "afr")
 
 
 class Amharic(WordList):
-    pass
+    codes = ("am", "amh")
 
 
 class Arabic(WordList):
-    pass
+    codes = ("ar", "ara", "arb")
 
 
 class Armenian(WordList):
-    pass
+    codes = ("hy", "hye", "arm")
 
 
 class Azerbaijani(WordList):
-    pass
+    codes = ("az", "aze", "azj")
 
 
 class Basque(WordList):
-    pass
+    codes = ("eu", "eus", "baq")
 
 
 class Belarusian(WordList):
-    pass
+    codes = ("be", "bel")
 
 
 class Bengali(WordList):
-    pass
+    codes = ("bn", "ben")
 
 
 class Bosnian(WordList):
-    pass
+    codes = ("bs", "bos")
 
 
 class Bulgarian(WordList):
-    pass
+    codes = ("bg", "bul")
 
 
 class Catalan(WordList):
-    pass
+    codes = ("ca", "cat")
 
 
 class Cebuano(WordList):
-    pass
+    codes = ("ceb",)
 
 
 class Chichewa(WordList):
-    pass
+    codes = ("ny", "nya")
 
 
 class Chinese(WordList):
-    pass
+    codes = ("zh", "zho", "chi", "cmn")
 
 
 class Corsican(WordList):
-    pass
+    codes = ("co", "cos")
 
 
 class Croatian(WordList):
-    pass
+    codes = ("hr", "hrv")
 
 
 class Czech(WordList):
-    pass
+    codes = ("cs", "ces", "cze")
 
 
 class Danish(WordList):
-    pass
+    codes = ("da", "dan")
 
 
 class Dutch(WordList):
-    pass
+    codes = ("nl", "nld", "dut")
 
 
 class English(WordList):
-    pass
+    codes = ("en", "eng")
 
 
 class Esperanto(WordList):
-    pass
+    codes = ("eo", "epo")
 
 
 class Estonian(WordList):
-    pass
+    codes = ("et", "est", "ekk")
 
 
 class Filipino(WordList):
-    pass
+    codes = ("fil", "tl", "tgl")
 
 
 class Finnish(WordList):
-    pass
+    codes = ("fi", "fin")
 
 
 class French(WordList):
-    pass
+    codes = ("fr", "fra", "fre")
 
 
 class Frisian(WordList):
-    pass
+    codes = ("fy", "fry")
 
 
 class Galician(WordList):
-    pass
+    codes = ("gl", "glg")
 
 
 class Georgian(WordList):
-    pass
+    codes = ("ka", "kat", "geo")
 
 
 class German(WordList):
-    pass
+    codes = ("de", "deu", "ger")
 
 
 class Greek(WordList):
-    pass
+    codes = ("el", "ell", "gre")
 
 
 class Gujarati(WordList):
-    pass
+    codes = ("gu", "guj")
 
 
 class HaitianCreole(WordList):
-    folder = "Haitian%20Creole"
+    folder = "Haitian Creole"
+    codes = ("ht", "hat")
 
 
 class Hausa(WordList):
-    pass
+    codes = ("ha", "hau")
 
 
 class Hawaiian(WordList):
-    pass
+    codes = ("haw",)
 
 
 class Hebrew(WordList):
-    pass
+    codes = ("he", "heb", "iw")
 
 
 class Hindi(WordList):
-    pass
+    codes = ("hi", "hin")
 
 
 class Hmong(WordList):
-    pass
+    codes = ("hmn", "mww")
 
 
 class Hungarian(WordList):
-    pass
+    codes = ("hu", "hun")
 
 
 class Icelandic(WordList):
-    pass
+    codes = ("is", "isl", "ice")
 
 
 class Igbo(WordList):
-    pass
+    codes = ("ig", "ibo")
 
 
 class Indonesian(WordList):
-    pass
+    codes = ("id", "ind", "in")
 
 
 class Irish(WordList):
-    pass
+    codes = ("ga", "gle")
 
 
 class Italian(WordList):
-    pass
+    codes = ("it", "ita")
 
 
 class Japanese(WordList):
-    pass
+    codes = ("ja", "jpn")
 
 
 class Javanese(WordList):
-    pass
+    codes = ("jv", "jav", "jw")
 
 
 class Kabyle(WordList):
-    pass
+    codes = ("kab",)
 
 
 class Kannada(WordList):
-    pass
+    codes = ("kn", "kan")
 
 
 class Kazakh(WordList):
-    pass
+    codes = ("kk", "kaz")
 
 
 class Khmer(WordList):
-    pass
+    codes = ("km", "khm")
 
 
 class Kinyarwanda(WordList):
-    pass
+    codes = ("rw", "kin")
 
 
 class Korean(WordList):
-    pass
+    codes = ("ko", "kor")
 
 
 class Kurdish(WordList):
-    pass
+    codes = ("ku", "kur", "kmr")
 
 
 class Kyrgyz(WordList):
-    pass
+    codes = ("ky", "kir")
 
 
 class Lao(WordList):
-    pass
+    codes = ("lo", "lao")
 
 
 class Latin(WordList):
-    pass
+    codes = ("la", "lat")
 
 
 class Latvian(WordList):
-    pass
+    codes = ("lv", "lav", "lvs")
 
 
 class Lithuanian(WordList):
-    pass
+    codes = ("lt", "lit")
 
 
 class Luxembourgish(WordList):
-    pass
+    codes = ("lb", "ltz")
 
 
 class Macedonian(WordList):
-    pass
+    codes = ("mk", "mkd", "mac")
 
 
 class Malagasy(WordList):
-    pass
+    codes = ("mg", "mlg", "plt")
 
 
 class Malay(WordList):
-    pass
+    codes = ("ms", "msa", "may", "zsm")
 
 
 class Malayalam(WordList):
-    pass
+    codes = ("ml", "mal")
 
 
 class Maltese(WordList):
-    pass
+    codes = ("mt", "mlt")
 
 
 class Maori(WordList):
-    pass
+    codes = ("mi", "mri", "mao")
 
 
 class Marathi(WordList):
-    pass
+    codes = ("mr", "mar")
 
 
 class Mongolian(WordList):
-    pass
+    codes = ("mn", "mon", "khk")
 
 
 class Myanmar(WordList):
-    pass
+    codes = ("my", "mya", "bur")
 
 
 class Nepali(WordList):
-    pass
+    codes = ("ne", "nep", "npi")
 
 
 class Norwegian(WordList):
-    pass
+    codes = ("no", "nor", "nb", "nob", "nn", "nno")
 
 
 class Occitan(WordList):
-    pass
+    codes = ("oc", "oci")
 
 
 class Odia(WordList):
-    pass
+    codes = ("or", "ori", "ory")
 
 
 class Pashto(WordList):
-    pass
+    codes = ("ps", "pus", "pbt", "pbu")
 
 
 class Persian(WordList):
-    pass
+    codes = ("fa", "fas", "per", "pes")
 
 
 class Polish(WordList):
-    pass
+    codes = ("pl", "pol")
 
 
 class Portuguese(WordList):
-    pass
+    codes = ("pt", "por")
 
 
 class Punjabi(WordList):
-    pass
+    codes = ("pa", "pan")
 
 
 class Romanian(WordList):
-    pass
+    codes = ("ro", "ron", "rum", "mo")
 
 
 class Russian(WordList):
-    pass
+    codes = ("ru", "rus")
 
 
 class Samoan(WordList):
-    pass
+    codes = ("sm", "smo")
 
 
 class Sanskrit(WordList):
-    pass
+    codes = ("sa", "san")
 
 
 class ScotsGaelic(WordList):
-    folder = "Scots%20Gaelic"
+    folder = "Scots Gaelic"
+    codes = ("gd", "gla")
 
 
 class Serbian(WordList):
-    pass
+    codes = ("sr", "srp")
 
 
 class Sesotho(WordList):
-    pass
+    codes = ("st", "sot")
 
 
 class Shona(WordList):
-    pass
+    codes = ("sn", "sna")
 
 
 class Sindhi(WordList):
-    pass
+    codes = ("sd", "snd")
 
 
 class Sinhala(WordList):
-    pass
+    codes = ("si", "sin")
 
 
 class Slovak(WordList):
-    pass
+    codes = ("sk", "slk", "slo")
 
 
 class Slovenian(WordList):
-    pass
+    codes = ("sl", "slv")
 
 
 class Somali(WordList):
-    pass
+    codes = ("so", "som")
 
 
 class Spanish(WordList):
-    pass
+    codes = ("es", "spa")
 
 
 class Sundanese(WordList):
-    pass
+    codes = ("su", "sun")
 
 
 class Swahili(WordList):
-    pass
+    codes = ("sw", "swa", "swh")
 
 
 class Swedish(WordList):
-    pass
+    codes = ("sv", "swe")
 
 
 class Tajik(WordList):
-    pass
+    codes = ("tg", "tgk")
 
 
 class Tamil(WordList):
-    pass
+    codes = ("ta", "tam")
 
 
 class Tatar(WordList):
-    pass
+    codes = ("tt", "tat")
 
 
 class Telugu(WordList):
-    pass
+    codes = ("te", "tel")
 
 
 class Thai(WordList):
-    pass
+    codes = ("th", "tha")
 
 
 class Turkish(WordList):
-    pass
+    codes = ("tr", "tur")
 
 
 class Turkmen(WordList):
-    pass
+    codes = ("tk", "tuk")
 
 
 class Ukrainian(WordList):
-    pass
+    codes = ("uk", "ukr")
 
 
 class Ukranian(WordList):  # the old, misspelled name, for code that still has it
@@ -478,36 +483,60 @@ class Ukranian(WordList):  # the old, misspelled name, for code that still has i
 
 
 class Urdu(WordList):
-    pass
+    codes = ("ur", "urd")
 
 
 class Uyghur(WordList):
-    pass
+    codes = ("ug", "uig")
 
 
 class Uzbek(WordList):
-    pass
+    codes = ("uz", "uzb", "uzn")
 
 
 class Vietnamese(WordList):
-    pass
+    codes = ("vi", "vie")
 
 
 class Welsh(WordList):
-    pass
+    codes = ("cy", "cym", "wel")
 
 
 class Xhosa(WordList):
-    pass
+    codes = ("xh", "xho")
 
 
 class Yiddish(WordList):
-    pass
+    codes = ("yi", "yid", "ji", "ydd")
 
 
 class Yoruba(WordList):
-    pass
+    codes = ("yo", "yor")
 
 
 class Zulu(WordList):
-    pass
+    codes = ("zu", "zul")
+
+
+# Every language by its name and its codes.
+LANGUAGES = {
+    name.lower(): language for language in WordList.__subclasses__() for name in (language.__name__, *language.codes)
+}
+
+
+def get_language(code):
+    """Returns the language with this ISO 639 code: "tr" and "tur" give Turkish(). Its English name works as well.
+
+    A country or a script after the code makes no difference, as in "tr-TR".
+    """
+    known = re.sub(r"\s|[-_.@].*", "", code.lower())
+    if known not in LANGUAGES:
+        raise ValueError(f"no word list for the language {code!r}, see get_all_languages()")
+    return LANGUAGES[known]()
+
+
+def get_all_languages():
+    """Returns the names of all languages by their codes: {"af": "Afrikaans", "am": "Amharic", ...}."""
+    return {
+        language.codes[0]: language.folder or language.__name__ for language in LANGUAGES.values() if language.codes
+    }

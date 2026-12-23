@@ -108,6 +108,18 @@ The first check prepares the list, which takes a few seconds for the longest one
 
 Every language is a class with its English name, written without spaces: `Wp.Turkish()`, `Wp.HaitianCreole()`, `Wp.ScotsGaelic()`.
 
+You can also get a language by its code:
+
+```python
+
+turkish_language = Wp.get_language("tr") # the same as Wp.Turkish()
+
+Wp.get_all_languages() # all codes and names: {'af': 'Afrikaans', 'am': 'Amharic', 'ar': 'Arabic', ...}
+
+```
+
+These are the codes of ISO 639 with two or three letters, such as `tr` and `tur`. `tr-TR` and `Turkish` work as well.
+
 The word lists keep the license of the source they come from. See [NOTICE.md](https://github.com/eymenefealtun/all-words-in-all-languages/blob/main/NOTICE.md) before using a list in a product.
 
   

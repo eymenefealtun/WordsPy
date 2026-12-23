@@ -1,5 +1,7 @@
 from .main import get_random_word
 from .main import get_random_words
+from .Language import get_all_languages
+from .Language import get_language
 from .Language import Afrikaans
 from .Language import Amharic
 from .Language import Arabic

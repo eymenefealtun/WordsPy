@@ -1,5 +1,6 @@
 from .main import get_random_word
 from .main import get_random_words
+from .Cache import use_cache
 from .Language import get_all_languages
 from .Language import get_language
 from .Language import Afrikaans

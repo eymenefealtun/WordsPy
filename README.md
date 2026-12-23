@@ -102,6 +102,28 @@ The first check prepares the list, which takes a few seconds for the longest one
 
   
 
+## Save the lists
+
+Your program downloads its lists again every time it starts. With `use_cache` they are saved on the computer or server that runs it, and the next start reads them from there. Call it once, before you use a language:
+
+```python
+
+Wp.use_cache() # saves the lists in ~/.cache/wordspy
+
+Wp.use_cache("/data/words") # or in a folder of your choice
+
+```
+
+* It is off unless you call it.
+
+* A saved list is downloaded again only when it has changed. Without an internet connection the saved one is used.
+
+* If a list cannot be saved, for example in a read-only folder, you get a warning and everything else works as usual.
+
+* Turkish takes 9 MB, all languages together take 200 MB.
+
+  
+
 ## Available languages
 
 [All words in all languages](https://github.com/eymenefealtun/all-words-in-all-languages)

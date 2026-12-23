@@ -226,6 +226,11 @@ class Javanese:
         return extract_array(type(self).__name__)
 
 
+class Kabyle:
+    def get_all_words(self):
+        return extract_array(type(self).__name__)
+
+
 class Kannada:
     def get_all_words(self):
         return extract_array(type(self).__name__)
@@ -495,6 +500,11 @@ class Turkish:
 class Turkmen:
     def get_all_words(self):
         return extract_array(type(self).__name__)
+
+
+class Ukrainian:
+    def get_all_words(self):
+        return extract_array("Ukranian")  # the folder is spelled this way in the data repository
 
 
 class Ukranian:

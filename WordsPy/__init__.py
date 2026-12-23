@@ -45,6 +45,7 @@ from .Language import Irish
 from .Language import Italian
 from .Language import Japanese
 from .Language import Javanese
+from .Language import Kabyle
 from .Language import Kannada
 from .Language import Kazakh
 from .Language import Khmer
@@ -99,6 +100,7 @@ from .Language import Telugu
 from .Language import Thai
 from .Language import Turkish
 from .Language import Turkmen
+from .Language import Ukrainian
 from .Language import Ukranian
 from .Language import Urdu
 from .Language import Uyghur

@@ -54,6 +54,38 @@ random_english_words = Wp.get_random_words(english_words, 5) # return 5 random w
 
   
 
+## Search
+
+```python
+
+turkish_language = Wp.Turkish()
+
+turkish_language.search(starts_with="ka", length=5) # words with 5 letters that start with "ka"
+
+turkish_language.search(pattern="k.t.p") # kitap, kutup, kâtip... a dot is any one letter
+
+turkish_language.search(contains="deniz", max_length=8) # a word has to fit everything that is given
+
+turkish_language.search(ends_with="lik", min_length=5, max_length=6)
+
+```
+
+It follows the rules of each language:
+
+* Capital letters make no difference.
+
+* An accent can be left out: `a` also finds `â`. One that you type has to be there, unless no word fits. Use `ignore_accents=False` to always compare accents.
+
+* Letters of the alphabet of the language are not accented letters: `o` does not find `ö` in Turkish, but it does in French.
+
+* Letters are counted as they are read: `हिन्दी` has 2.
+
+Every list is in one script, so search in that one: Serbian is in Cyrillic, Chinese in simplified characters.
+
+The first search downloads the list, and the next ones on the same object use it again.
+
+  
+
 ## Available languages
 
 [All words in all languages](https://github.com/eymenefealtun/all-words-in-all-languages)

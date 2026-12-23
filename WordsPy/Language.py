@@ -1,554 +1,497 @@
-from .Helpers import extract_array
+from .Helpers import download_text, extract_array
+from .Search import search_words
 
 
-class Afrikaans:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class WordList:
+    """What every language can do."""
 
+    folder = None  # its name in the data repository, where it is not the name of the class
+    _text = None
 
-class Amharic:
+    def _get_folder(self):
+        return self.folder or type(self).__name__
+
     def get_all_words(self):
-        return extract_array(type(self).__name__)
+        return extract_array(self._get_folder()) if self._text is None else self._text.split(",")
 
+    def search(
+        self,
+        *,
+        starts_with=None,
+        ends_with=None,
+        contains=None,
+        pattern=None,
+        length=None,
+        min_length=None,
+        max_length=None,
+        ignore_accents=True,
+    ):
+        """Returns the words that fit everything that is given.
 
-class Arabic:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+        pattern is the whole word with a dot for every letter that may be anything: "k.t.p" finds "kitap" and "kutup".
+        length counts letters as they are read, so a vowel sign belongs to its letter: "हिन्दी" has two.
 
+        Capitals make no difference. "a" also finds "â", but "o" does not find "ö" where that is a letter of its own,
+        as in Turkish. An accent that is typed has to be there, unless no word fits. With ignore_accents=False
+        accents always have to be the same.
 
-class Armenian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+        The first search downloads the list and keeps it for the next ones.
+        """
+        if self._text is None:
+            self._text = download_text(self._get_folder())
+        return search_words(
+            self._text,
+            type(self).__name__,
+            starts_with,
+            ends_with,
+            contains,
+            pattern,
+            length,
+            min_length,
+            max_length,
+            ignore_accents,
+        )
 
 
-class Azerbaijani:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Afrikaans(WordList):
+    pass
 
 
-class Basque:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Amharic(WordList):
+    pass
 
 
-class Belarusian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Arabic(WordList):
+    pass
 
 
-class Bengali:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Armenian(WordList):
+    pass
 
 
-class Bosnian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Azerbaijani(WordList):
+    pass
 
 
-class Bulgarian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Basque(WordList):
+    pass
 
 
-class Catalan:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Belarusian(WordList):
+    pass
 
 
-class Cebuano:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Bengali(WordList):
+    pass
 
 
-class Chichewa:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Bosnian(WordList):
+    pass
 
 
-class Chinese:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Bulgarian(WordList):
+    pass
 
 
-class Corsican:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Catalan(WordList):
+    pass
 
 
-class Croatian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Cebuano(WordList):
+    pass
 
 
-class Czech:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Chichewa(WordList):
+    pass
 
 
-class Danish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Chinese(WordList):
+    pass
 
 
-class Dutch:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Corsican(WordList):
+    pass
 
 
-class English:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Croatian(WordList):
+    pass
 
 
-class Esperanto:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Czech(WordList):
+    pass
 
 
-class Estonian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Danish(WordList):
+    pass
 
 
-class Filipino:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Dutch(WordList):
+    pass
 
 
-class Finnish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class English(WordList):
+    pass
 
 
-class French:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Esperanto(WordList):
+    pass
 
 
-class Frisian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Estonian(WordList):
+    pass
 
 
-class Galician:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Filipino(WordList):
+    pass
 
 
-class Georgian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Finnish(WordList):
+    pass
 
 
-class German:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class French(WordList):
+    pass
 
 
-class Greek:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Frisian(WordList):
+    pass
 
 
-class Gujarati:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Galician(WordList):
+    pass
 
 
-class HaitianCreole:
-    def get_all_words(self):
-        return extract_array("Haitian%20Creole")
+class Georgian(WordList):
+    pass
 
 
-class Hausa:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class German(WordList):
+    pass
 
 
-class Hawaiian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Greek(WordList):
+    pass
 
 
-class Hebrew:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Gujarati(WordList):
+    pass
 
 
-class Hindi:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class HaitianCreole(WordList):
+    folder = "Haitian%20Creole"
 
 
-class Hmong:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Hausa(WordList):
+    pass
 
 
-class Hungarian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Hawaiian(WordList):
+    pass
 
 
-class Icelandic:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Hebrew(WordList):
+    pass
 
 
-class Igbo:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Hindi(WordList):
+    pass
 
 
-class Indonesian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Hmong(WordList):
+    pass
 
 
-class Irish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Hungarian(WordList):
+    pass
 
 
-class Italian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Icelandic(WordList):
+    pass
 
 
-class Japanese:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Igbo(WordList):
+    pass
 
 
-class Javanese:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Indonesian(WordList):
+    pass
 
 
-class Kabyle:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Irish(WordList):
+    pass
 
 
-class Kannada:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Italian(WordList):
+    pass
 
 
-class Kazakh:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Japanese(WordList):
+    pass
 
 
-class Khmer:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Javanese(WordList):
+    pass
 
 
-class Kinyarwanda:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Kabyle(WordList):
+    pass
 
 
-class Korean:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Kannada(WordList):
+    pass
 
 
-class Kurdish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Kazakh(WordList):
+    pass
 
 
-class Kyrgyz:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Khmer(WordList):
+    pass
 
 
-class Lao:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Kinyarwanda(WordList):
+    pass
 
 
-class Latin:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Korean(WordList):
+    pass
 
 
-class Latvian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Kurdish(WordList):
+    pass
 
 
-class Lithuanian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Kyrgyz(WordList):
+    pass
 
 
-class Luxembourgish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Lao(WordList):
+    pass
 
 
-class Macedonian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Latin(WordList):
+    pass
 
 
-class Malagasy:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Latvian(WordList):
+    pass
 
 
-class Malay:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Lithuanian(WordList):
+    pass
 
 
-class Malayalam:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Luxembourgish(WordList):
+    pass
 
 
-class Maltese:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Macedonian(WordList):
+    pass
 
 
-class Maori:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Malagasy(WordList):
+    pass
 
 
-class Marathi:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Malay(WordList):
+    pass
 
 
-class Mongolian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Malayalam(WordList):
+    pass
 
 
-class Myanmar:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Maltese(WordList):
+    pass
 
 
-class Nepali:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Maori(WordList):
+    pass
 
 
-class Norwegian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Marathi(WordList):
+    pass
 
-class Occitan:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Mongolian(WordList):
+    pass
 
-class Odia:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Myanmar(WordList):
+    pass
 
-class Pashto:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Nepali(WordList):
+    pass
 
-class Persian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Norwegian(WordList):
+    pass
 
-class Polish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Occitan(WordList):
+    pass
 
-class Portuguese:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Odia(WordList):
+    pass
 
-class Punjabi:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Pashto(WordList):
+    pass
 
-class Romanian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
+class Persian(WordList):
+    pass
 
-class Russian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
 
-class Samoan:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Polish(WordList):
+    pass
 
 
-class Sanskrit:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Portuguese(WordList):
+    pass
 
 
-class ScotsGaelic:
-    def get_all_words(self):
-        return extract_array("Scots%20Gaelic")
+class Punjabi(WordList):
+    pass
 
 
-class Serbian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Romanian(WordList):
+    pass
 
 
-class Sesotho:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Russian(WordList):
+    pass
 
 
-class Shona:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Samoan(WordList):
+    pass
 
 
-class Sindhi:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Sanskrit(WordList):
+    pass
 
 
-class Sinhala:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class ScotsGaelic(WordList):
+    folder = "Scots%20Gaelic"
 
 
-class Slovak:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Serbian(WordList):
+    pass
 
 
-class Slovenian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Sesotho(WordList):
+    pass
 
 
-class Somali:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Shona(WordList):
+    pass
 
 
-class Spanish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Sindhi(WordList):
+    pass
 
 
-class Sundanese:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Sinhala(WordList):
+    pass
 
 
-class Swahili:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Slovak(WordList):
+    pass
 
 
-class Swedish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Slovenian(WordList):
+    pass
 
 
-class Tajik:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Somali(WordList):
+    pass
 
 
-class Tamil:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Spanish(WordList):
+    pass
 
 
-class Tatar:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Sundanese(WordList):
+    pass
 
 
-class Telugu:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Swahili(WordList):
+    pass
 
 
-class Thai:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Swedish(WordList):
+    pass
 
 
-class Turkish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Tajik(WordList):
+    pass
 
 
-class Turkmen:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Tamil(WordList):
+    pass
 
 
-class Ukrainian:
-    def get_all_words(self):
-        return extract_array("Ukranian")  # the folder is spelled this way in the data repository
+class Tatar(WordList):
+    pass
 
 
-class Ukranian:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Telugu(WordList):
+    pass
 
 
-class Urdu:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Thai(WordList):
+    pass
 
 
-class Uyghur:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Turkish(WordList):
+    pass
 
 
-class Uzbek:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Turkmen(WordList):
+    pass
 
 
-class Vietnamese:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Ukrainian(WordList):
+    folder = "Ukranian"  # it is spelled this way in the data repository
 
 
-class Welsh:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Ukranian(WordList):
+    pass
 
 
-class Xhosa:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Urdu(WordList):
+    pass
 
 
-class Yiddish:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Uyghur(WordList):
+    pass
 
 
-class Yoruba:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Uzbek(WordList):
+    pass
 
 
-class Zulu:
-    def get_all_words(self):
-        return extract_array(type(self).__name__)
+class Vietnamese(WordList):
+    pass
+
+
+class Welsh(WordList):
+    pass
+
+
+class Xhosa(WordList):
+    pass
+
+
+class Yiddish(WordList):
+    pass
+
+
+class Yoruba(WordList):
+    pass
+
+
+class Zulu(WordList):
+    pass

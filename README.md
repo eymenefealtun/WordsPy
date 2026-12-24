@@ -154,13 +154,3 @@ The word lists keep the license of the source they come from. See [NOTICE.md](ht
 2. Make changes.
 
 3. Submit a pull request.
-
-  
-
-## How to support?
-
-* [Buy me a coffee](https://www.buymeacoffee.com/altuneymenefe)
-
-or
-
-* Bitcoin: 19di2VDYV9cNrvrsqhZJeT8yXqwuRZ5PGx

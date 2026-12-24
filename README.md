@@ -98,7 +98,7 @@ turkish_language.has_word("kitapp") # False
 
 Letters are compared as in the search. Accents make no difference, unless you use `ignore_accents=False`.
 
-The first check prepares the list, which takes a few seconds for the longest ones. After that you get the answer at once.
+The first check prepares the list, which takes less than a second for most languages and up to 15 seconds for the longest ones. After that you get the answer at once.
 
   
 
@@ -120,7 +120,7 @@ Wp.use_cache("/data/words") # or in a folder of your choice
 
 * If a list cannot be saved, for example in a read-only folder, you get a warning and everything else works as usual.
 
-* Turkish takes 9 MB, all languages together take 200 MB.
+* Turkish takes about 10 MB, all languages together take up to 270 MB.
 
   
 

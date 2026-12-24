@@ -65,7 +65,7 @@ class WordList:
         Letters are compared as in search(): capitals and accents make no difference. With ignore_accents=False
         accents have to be the same.
 
-        The first call prepares the list, which takes a few seconds for the longest ones. After that it is immediate.
+        The first call prepares the list, which takes up to 15 seconds for the longest ones. After that it is immediate.
         """
         if self._index is None:
             self._index = WordIndex(self._get_text(), type(self).__name__)
